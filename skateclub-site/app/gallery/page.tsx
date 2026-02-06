@@ -1,49 +1,60 @@
+import Image from 'next/image';
+
 export default function Gallery() {
     const videos = [
         {
             id: 1,
             title: "SPRING SESSIONS 2024",
-            description: "Best clips from spring term. Rails, stairs, and street spots."
+            description: "Best clips from spring term. Rails, stairs, and street spots.",
+            image: "/images/kickflip.png"
         },
         {
             id: 2,
             title: "KICKFLIP MONTAGE",
-            description: "Everyone's favorite trick. 50+ kickflips in 3 minutes."
+            description: "Everyone's favorite trick. 50+ kickflips in 3 minutes.",
+            image: "/images/grind.png"
         },
         {
             id: 3,
             title: "DOWNTOWN WATERLOO",
-            description: "Hitting every spot in downtown. Security kicked us out twice."
+            description: "Hitting every spot in downtown. Security kicked us out twice.",
+            image: "/images/bowl.png"
         },
         {
             id: 4,
             title: "BEGINNER SESSIONS",
-            description: "New skaters learning the basics. Everyone starts somewhere."
+            description: "New skaters learning the basics. Everyone starts somewhere.",
+            image: "/images/kickflip.png"
         },
         {
             id: 5,
             title: "TORONTO TRIP",
-            description: "Road trip to T.O. Christie Pits, Ashbridges, and street missions."
+            description: "Road trip to T.O. Christie Pits, Ashbridges, and street missions.",
+            image: "/images/grind.png"
         },
         {
             id: 6,
             title: "NIGHT SESSIONS",
-            description: "After dark skating. Empty parks, good vibes, sketchy lighting."
+            description: "After dark skating. Empty parks, good vibes, sketchy lighting.",
+            image: "/images/bowl.png"
         },
         {
             id: 7,
             title: "HALL OF MEAT",
-            description: "The slams. The bails. The pain. Skateboarding hurts."
+            description: "The slams. The bails. The pain. Skateboarding hurts.",
+            image: "/images/kickflip.png"
         },
         {
             id: 8,
             title: "BEST TRICK CONTEST",
-            description: "Winner takes all. 10 tries to land your gnarliest trick."
+            description: "Winner takes all. 10 tries to land your gnarliest trick.",
+            image: "/images/grind.png"
         },
         {
             id: 9,
             title: "CAMPUS SPOTS",
-            description: "Skating UW campus. Ledges, gaps, and dodging campus police."
+            description: "Skating UW campus. Ledges, gaps, and dodging campus police.",
+            image: "/images/bowl.png"
         }
     ];
 
@@ -69,13 +80,58 @@ export default function Gallery() {
             <div className="gallery-grid">
                 {videos.map((video) => (
                     <div key={video.id} className="gallery-item">
-                        <div className="video-placeholder">
-                            <span>▶</span>
+                        <div className="video-placeholder" style={{ position: 'relative' }}>
+                            <Image
+                                src={video.image}
+                                alt={video.title}
+                                fill
+                                style={{ objectFit: 'cover' }}
+                            />
+                            <span style={{ position: 'absolute', zIndex: 1 }}>▶</span>
                         </div>
                         <h3>{video.title}</h3>
                         <p>{video.description}</p>
                     </div>
                 ))}
+            </div>
+
+            <div className="red-line"></div>
+
+            <div className="content-section">
+                <div className="container">
+                    <h2>RECENT CLIPS <a href="https://www.instagram.com/skateclubuw/?hl=en" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', color: '#ff0000' }}>(@skateclubuw)</a></h2>
+                    <p style={{ marginBottom: '30px' }}>
+                        Check out the latest from our Instagram. Tag us to get featured.
+                    </p>
+                    <div className="gallery-grid">
+                        {[
+                            { id: 1, img: "/images/kickflip.png", label: "KICKFLIP" },
+                            { id: 2, img: "/images/grind.png", label: "GRIND" },
+                            { id: 3, img: "/images/bowl.png", label: "BOWL" }
+                        ].map((item) => (
+                            <a
+                                key={item.id}
+                                href="https://www.instagram.com/skateclubuw/?hl=en"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="gallery-item"
+                                style={{ display: 'block', textDecoration: 'none' }}
+                            >
+                                <div className="video-placeholder" style={{ aspectRatio: '1/1', background: '#333', position: 'relative' }}>
+                                    <Image
+                                        src={item.img}
+                                        alt="Instagram Post"
+                                        fill
+                                        style={{ objectFit: 'cover' }}
+                                    />
+                                    <span style={{ position: 'absolute', zIndex: 1, fontSize: '2rem' }}>📷</span>
+                                </div>
+                                <h3>{item.label}</h3>
+                                <p>View on Instagram ↗</p>
+                            </a>
+                        ))}
+                    </div>
+                </div>
             </div>
 
             <div className="red-line"></div>

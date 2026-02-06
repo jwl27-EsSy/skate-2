@@ -2,9 +2,15 @@ export default function Home() {
   return (
     <main>
       <div className="hero">
-        <div className="container">
-          <h1>SKATE<br />AND<br />DESTROY</h1>
-          <p>UNIVERSITY OF WATERLOO'S SKATEBOARDING CREW</p>
+        <div className="hero-content-centered">
+          <h1 className="hero-main-text">EVERYONE IS</h1>
+          <div className="yellow-stripe-container">
+            <h2 className="yellow-stripe-text">WELCOME</h2>
+          </div>
+          <div className="hero-buttons">
+            <button className="btn btn-secondary">VIEW STYLES</button>
+            <button className="btn btn-primary">JOIN COMMUNITY</button>
+          </div>
         </div>
       </div>
 
